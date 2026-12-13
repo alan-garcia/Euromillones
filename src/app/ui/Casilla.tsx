@@ -1,8 +1,8 @@
-interface ICasilla {
-  items: number[];
-  seleccionados: number[];
-  onToggle: (numero: number) => void;
-  sufijoKey: string;
+interface CasillaProps {
+  items: readonly number[];
+  seleccionados: readonly number[];
+  onToggle: (valor: number) => void;
+  ariaLabel: string;
   disabled?: boolean;
 }
 
@@ -10,27 +10,25 @@ export const Casilla = ({
   items,
   seleccionados,
   onToggle,
-  sufijoKey,
-  disabled
-}: ICasilla) => {
-  return (
-    <div className="euromillones-jugar-numeros">
-      {items.map((numero) => {
-        const isSelected = seleccionados.includes(numero);
+  ariaLabel,
+  disabled = false,
+}: CasillaProps) => (
+  <div className="euromillones-jugar-numeros" role="group" aria-label={ariaLabel}>
+    {items.map((valor) => {
+      const seleccionado = seleccionados.includes(valor);
 
-        return (
-          <div key={`${sufijoKey}-${numero}`}
-            className={`numero ${isSelected ? "numero-selected" : ""} ${disabled ? "numero-disabled" : ""} `}
-            onClick={() => {
-              if (!disabled) {
-                  onToggle(numero);
-              }
-            }}
-          >
-            {numero}
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+      return (
+        <button
+          key={valor}
+          type="button"
+          className={`numero${seleccionado ? ' numero-selected' : ''}${disabled ? ' numero-disabled' : ''}`}
+          aria-pressed={seleccionado}
+          disabled={disabled}
+          onClick={() => onToggle(valor)}
+        >
+          {valor}
+        </button>
+      );
+    })}
+  </div>
+);

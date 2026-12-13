@@ -35,8 +35,14 @@
   border-radius: 5px;
   color: var(--color-letras);
   cursor: pointer;
+  font-family: inherit;
   font-size: 1rem;
   padding: 1rem 1.5rem;
+
+  &:focus-visible {
+    outline: 3px solid var(--btn-secondary);
+    outline-offset: 2px;
+  }
 }
 
 .euromillones-jugar-btn {
@@ -140,6 +146,7 @@
     border-radius: 5px;
     width: 50px;
     height: 45px;
+    font-family: inherit;
     font-size: 1.1rem;
     font-weight: 700;
     color: var(--casilla-numeros);
@@ -151,6 +158,11 @@
     &:hover {
       background-color: var(--casilla-numeros);
       color: var(--color-letras);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--btn-secondary);
+      outline-offset: 2px;
     }
   }
 
